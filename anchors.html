@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anchor Links </title>
+
+</head>
+<body>
+
+  <h1>Practice Page for Anchor Links</h1>
+
+  <nav>
+    <a href="#intro">Go to Introduction (same document)</a>
+ 
+    <a href="#chapter2">Go to Chapter 2(same document)</a>
+    <a href="other.html#target-section">Go to Target Section in Another Document</a>
+    <a href="main.html">Back to Main Page</a>
+  </nav>
+
+  <section id="intro">
+    <h2>Introduction</h2>
+    <p>
+      This page demonstrates anchor links inside the same HTML document and also links to a specific section
+      in another HTML document.
+    </p>
+    <p>
+      In HTML, this is done by giving an element an <code>id</code> attribute and then creating a link with
+      <code>href="#that-id"</code>. If the target is in another file, then the syntax becomes
+      <code>otherfile.html#that-id</code>.
+    </p>
+  </section>
+
+  <section id="chapter1">
+    <h2>Chapter 1</h2>
+    <p>
+      Web development starts with structure, and HTML provides that structure. It tells the browser what parts
+      of the page are headings, paragraphs, images, links, and sections. With just HTML, you can already build
+      meaningful pages that organize information clearly.
+    </p>
+
+  </section>
+
+  <section id="chapter2">
+    <h2>Chapter 2</h2>
+    <p>
+      Links are one of the most important features of the web. A link allows users to move from one document
+      to another or from one part of a document to another. This simple idea is what makes the web connected.
+    </p>
+  
+  </section>
+
+  
+
+</body>
+</html>

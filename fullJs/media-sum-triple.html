@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS and JavaScript Exercises</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #eef3f8;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border: 2px solid #cccccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d3557;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: #f8fbff;
+            border: 1px solid #bfcddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #234;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 14px;
+            border: none;
+            background-color: #2a6f97;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #1f4e6b;
+        }
+
+        .result {
+            margin-top: 12px;
+            font-weight: bold;
+            color: darkred;
+            min-height: 24px;
+        }
+
+        /* Exercise 1: Media Query */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+                background-color: #dfeaf4;
+            }
+
+            .container {
+                width: 100%;
+                padding: 15px;
+            }
+
+            input {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>CSS and JavaScript Exercises</h1>
+        <p class="subtitle">All four exercises in one HTML document</p>
+
+        <div class="card">
+            <h2>Exercise 1: CSS Media Query</h2>
+            <p>
+                This page uses a media query. When the screen width becomes smaller,
+                the container becomes full width and the input fields expand to fit the page.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Exercise 2: Sum of Two Integers</h2>
+            <p>
+                Enter two integers. If the two values are the same, the program returns triple their sum.
+            </p>
+
+            <label for="num1">First Integer:</label>
+            <input type="number" id="num1">
+
+            <label for="num2">Second Integer:</label>
+            <input type="number" id="num2">
+
+            <button onclick="computeSum()">Compute Result</button>
+            <p id="sumResult" class="result"></p>
+        </div>
+
+        <div class="card">
+            <h2>Exercise 3: Check Last Digit of Three Positive Integers</h2>
+            <p>
+                Enter three positive integers. The program checks whether all three have the same last digit.
+            </p>
+
+            <label for="digit1">First Integer:</label>
+            <input type="number" id="digit1" min="0">
+
+            <label for="digit2">Second Integer:</label>
+            <input type="number" id="digit2" min="0">
+
+            <label for="digit3">Third Integer:</label>
+            <input type="number" id="digit3" min="0">
+
+            <button onclick="checkLastDigit()">Check Result</button>
+            <p id="digitResult" class="result"></p>
+        </div>
+
+        <div class="card">
+            <h2>Exercise 4: Square if Negative, Otherwise Square Root</h2>
+            <p>
+                Enter an integer number. If it is negative, the program returns its square.
+                Otherwise, it returns its square root.
+            </p>
+
+            <label for="valueNum">Enter Integer:</label>
+            <input type="number" id="valueNum">
+
+            <button onclick="squareOrRoot()">Calculate Result</button>
+            <p id="valueResult" class="result"></p>
+        </div>
+    </div>
+
+    <script>
+        function computeSum() {
+            let a = parseInt(document.getElementById("num1").value);
+            let b = parseInt(document.getElementById("num2").value);
+            let result = document.getElementById("sumResult");
+
+            if (isNaN(a) || isNaN(b)) {
+                result.textContent = "Please enter both integers.";
+                return;
+            }
+
+            let sum = a + b;
+
+            if (a === b) {
+                result.textContent = "The values are the same. Triple their sum is: " + (sum * 3);
+            } else {
+                result.textContent = "The sum is: " + sum;
+            }
+        }
+
+        function checkLastDigit() {
+            let a = parseInt(document.getElementById("digit1").value);
+            let b = parseInt(document.getElementById("digit2").value);
+            let c = parseInt(document.getElementById("digit3").value);
+            let result = document.getElementById("digitResult");
+
+            if (isNaN(a) || isNaN(b) || isNaN(c) || a < 0 || b < 0 || c < 0) {
+                result.textContent = "Please enter three positive integers.";
+                return;
+            }
+
+            let last1 = a % 10;
+            let last2 = b % 10;
+            let last3 = c % 10;
+
+            if (last1 === last2 && last2 === last3) {
+                result.textContent = "Yes, the last digit of all three integers is the same.";
+            } else {
+                result.textContent = "No, the last digit of the three integers is not the same.";
+            }
+        }
+
+        function squareOrRoot() {
+            let num = parseInt(document.getElementById("valueNum").value);
+            let result = document.getElementById("valueResult");
+
+            if (isNaN(num)) {
+                result.textContent = "Please enter an integer.";
+                return;
+            }
+
+            if (num < 0) {
+                result.textContent = "The number is negative. Its square is: " + (num * num);
+            } else {
+                result.textContent = "The number is non-negative. Its square root is: " + Math.sqrt(num);
+            }
+        }
+    </script>
+
+</body>
+</html>

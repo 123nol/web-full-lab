@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript String and Fibonacci Exercises</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+           
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+          
+        }
+
+        h1 {
+            text-align: center;
+         
+        }
+
+        .card {
+            
+            border: 1px solid;
+            padding: 20px;
+            margin-bottom: 20px;
+            
+        }
+
+        h2 {
+            margin-top: 0;
+          
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+           
+        }
+
+        input, textarea {
+            width: 100%;
+            max-width: 500px;
+            padding: 8px;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 100px;
+          
+        }
+
+        button {
+            
+            margin-top: 10px;
+            padding: 8px 14px;
+            border: none;
+            
+          
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+     
+
+        .result {
+            margin-top: 12px;
+            font-weight: bold;
+            
+           
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+  
+
+        <div class="card">
+            <h2>1. Fibonacci Series</h2>
+            <p>Enter how many Fibonacci numbers you want to display.</p>
+
+            <label for="fibLimit">Enter a number:</label>
+            <input type="number" id="fibLimit" min="1">
+
+            <button onclick="generateFibonacci()">Generate Fibonacci Series</button>
+            <p id="fibResult" class="result"></p>
+        </div>
+
+        <div class="card">
+            <h2>2. Largest Palindrome from All Substrings</h2>
+            <p>
+                Enter a string. The program generates all possible substrings,
+                checks which ones are palindromes, and returns the largest palindrome found.
+            </p>
+
+            <label for="palString">Enter a string:</label>
+            <input type="text" id="palString">
+
+            <button onclick="findLargestPalindrome()">Find Largest Palindrome</button>
+            <p id="palResult" class="result"></p>
+        </div>
+
+        <div class="card">
+            <h2>3. Split String into Individual Words</h2>
+            <p>
+                Enter a string that contains multiple words separated by non-alphabetic characters.
+            </p>
+
+            <label for="splitString">Enter a string:</label>
+            <textarea id="splitString"></textarea>
+
+            <button onclick="splitWords()">Split Words</button>
+            <p id="splitResult" class="result"></p>
+        </div>
+    </div>
+
+    <script>
+        function generateFibonacci() {
+            const limit = parseInt(document.getElementById("fibLimit").value);
+            const result = document.getElementById("fibResult");
+
+            if (isNaN(limit) || limit <= 0) {
+                result.textContent = "Please enter a positive integer.";
+                return;
+            }
+
+            let fibs = [];
+
+            if (limit >= 1) fibs.push(0);
+            if (limit >= 2) fibs.push(1);
+
+            for (let i = 2; i < limit; i++) {
+                fibs.push(fibs[i - 1] + fibs[i - 2]);
+            }
+
+            result.textContent = "Fibonacci series: " + fibs.join(" ");
+        }
+
+        function isPalindrome(str) {
+            return str === str.split("").reverse().join("");
+        }
+
+        function findLargestPalindrome() {
+            const input = document.getElementById("palString").value;
+            const result = document.getElementById("palResult");
+
+            if (input.trim() === "") {
+                result.textContent = "Please enter a string.";
+                return;
+            }
+
+            let largestPalindrome = "";
+
+            for (let i = 0; i < input.length; i++) {
+                for (let j = i + 1; j <= input.length; j++) {
+                    let substring = input.slice(i, j);
+
+                    if (isPalindrome(substring) && substring.length > largestPalindrome.length) {
+                        largestPalindrome = substring;
+                    }
+                }
+            }
+
+            if (largestPalindrome.length > 0) {
+                result.textContent = "Largest palindrome found: " + largestPalindrome;
+            } else {
+                result.textContent = "No palindrome found.";
+            }
+        }
+
+        function splitWords() {
+            const input = document.getElementById("splitString").value;
+            const result = document.getElementById("splitResult");
+
+            if (input.trim() === "") {
+                result.textContent = "Please enter a string.";
+                return;
+            }
+
+            const words = input.split(/[^A-Za-z]+/).filter(word => word.length > 0);
+
+            if (words.length === 0) {
+                result.textContent = "No valid words found.";
+            } else {
+                result.textContent = "Words found: " + words.join(", ");
+            }
+        }
+    </script>
+
+</body>
+</html>

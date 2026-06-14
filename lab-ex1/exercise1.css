@@ -1,0 +1,75 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f6fb;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    background-color: white;
+    padding: 20px;
+    border: 2px solid #cccccc;
+}
+
+h1 {
+    text-align: center;
+    color: #123b6d;
+    text-transform: capitalize;
+    margin-bottom: 30px;
+}
+
+.box {
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid #bbbbbb;
+    background-color: #eef5fc;
+}
+
+.background-demo {
+    padding: 20px;
+    color: black;
+    background-color: #cfe8ff;
+    background-image: url("../images/AA_logo.png");
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: 80px 80px;
+}
+
+.text-demo {
+    color: darkblue;
+    text-align: justify;
+    text-decoration: underline;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    word-spacing: 6px;
+    line-height: 1.8;
+    font-style: italic;
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+    color: blue;
+    font-weight: bold;
+}
+
+a:hover {
+    color: red;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: purple;
+}
+
+.custom-ul {
+    list-style-type: square;
+    color: #222;
+}
+
+.custom-ol {
+    list-style-type: upper-roman;
+    color: #222;
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disable Button After Click</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Disable After Click</h2>
+    <button id="myButton">Click Me</button>
+
+    <script>
+        $(document).ready(function () {
+            $("#myButton").click(function () {
+                $(this).prop("disabled", true).text("Disabled");
+            });
+        });
+    </script>
+</body>
+</html>

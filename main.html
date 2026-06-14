@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Exercise - Images, Image Map, and Links</title>
+
+</head>
+<body>
+
+  <h1>Lab Exercise Implementation</h1>
+
+  <div class="section">
+    <h2>1. Two Images</h2>
+
+    <p><strong>Image 1:</strong> Using relative path</p>
+    <!-- Put your local image inside an "images" folder -->
+    <img src="images/whole topo.png" alt="Local image using relative path" width="300" height="200" />
+
+    <p><strong>Image 2:</strong> Using absolute path</p>
+    <img src="$(wslpath '/home/nolawi/html_ass/images/whole topo.png')"
+         alt="absolute path"
+         width="200"
+         height="200" />
+
+    <p class="note">
+      Note: For the relative path image, create a folder named <code>images</code> and place an image named
+      <code>local-photo.jpg</code> inside it.
+    </p>
+  </div>
+
+  <div class="section">
+  
+
+    <!-- World map image -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg"
+         alt="World map"
+         width="900"
+         height="450"
+         usemap="#worldmap" />
+
+    <map name="worldmap">
+      <!-- Coordinates are approximate and may need adjustment depending on image -->
+      
+      <!-- North America -->
+      <area shape="rect"
+            coords="40,60,220,200"
+            href="https://en.wikipedia.org/wiki/North_America"
+            alt="North America"
+            target="_blank" />
+
+      <!-- South America -->
+      <area shape="rect"
+            coords="180,210,290,390"
+            href="https://en.wikipedia.org/wiki/South_America"
+            alt="South America"
+            target="_self" />
+
+      <!-- Europe -->
+      <area shape="rect"
+            coords="390,70,500,170"
+            href="https://en.wikipedia.org/wiki/Europe"
+            alt="Europe"
+            target="_parent" />
+
+      <!-- Africa -->
+      <area shape="rect"
+            coords="390,170,520,360"
+            href="https://en.wikipedia.org/wiki/Africa"
+            alt="Africa"
+            target="_top" />
+
+      <!-- Asia -->
+      <area shape="rect"
+            coords="500,70,760,260"
+            href="https://en.wikipedia.org/wiki/Asia"
+            alt="Asia"
+            target="_blank" />
+
+      <!-- Australia -->
+      <area shape="rect"
+            coords="700,280,860,390"
+            href="https://en.wikipedia.org/wiki/Australia_(continent)" target="_blank"
+            alt="Australia"
+            target="_self" />
+    </map>
+
+ 
+  </div>
+
+  <div class="section">
+    <h2>3. Another Web Page for Internal and External Location Links</h2>
+    <p>
+      Open this page:
+      <a href="anchors.html">Go to anchors.html</a>
+    </p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Duplicate Array Elements</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            width: 600px;
+            padding: 20px;
+           
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Remove Duplicate Elements from an Array</h2>
+        <p>Enter array elements separated by commas.</p>
+
+        <label for="arrayInput">Array Elements:</label>
+        <input type="text" id="arrayInput" placeholder="Example: 1,2,3,2,4,1,5">
+
+        <button onclick="removeDuplicates()">Remove Duplicates</button>
+
+        <div class="output" id="result">Result will appear here.</div>
+    </div>
+
+    <script>
+        function removeDuplicates() {
+            const input = document.getElementById("arrayInput").value;
+            const result = document.getElementById("result");
+
+            if (input.trim() === "") {
+                result.textContent = "Please enter some array elements.";
+                return;
+            }
+
+            let arr = input.split(",").map(item => item.trim());
+
+            let uniqueArr = [...new Set(arr)];
+
+            result.textContent =
+                "Original: [" + arr.join(", ") + "]\n" +
+                "No Duplicates: [" + uniqueArr.join(", ") + "]";
+        }
+    </script>
+
+</body>
+</html>

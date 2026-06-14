@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Effects</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        #box {
+            width: 300px;
+            height: 120px;
+            background-color: lightblue;
+            border: 1px solid black;
+            margin-top: 20px;
+            padding: 20px;
+        }
+        button {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>jQuery Effects</h2>
+
+    <button id="showBtn">Show</button>
+    <button id="hideBtn">Hide</button>
+    <button id="fadeInBtn">Fade In</button>
+    <button id="fadeOutBtn">Fade Out</button>
+    <button id="slideDownBtn">Slide Down</button>
+    <button id="slideUpBtn">Slide Up</button>
+
+    <div id="box">This is the content box.</div>
+
+    <script>
+        $(document).ready(function () {
+            $("#showBtn").click(function () {
+                $("#box").show();
+            });
+
+            $("#hideBtn").click(function () {
+                $("#box").hide();
+            });
+
+            $("#fadeInBtn").click(function () {
+                $("#box").fadeIn();
+            });
+
+            $("#fadeOutBtn").click(function () {
+                $("#box").fadeOut();
+            });
+
+            $("#slideDownBtn").click(function () {
+                $("#box").slideDown();
+            });
+
+            $("#slideUpBtn").click(function () {
+                $("#box").slideUp();
+            });
+        });
+    </script>
+</body>
+</html>

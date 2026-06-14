@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Blur Change Events</title>
+</head>
+<body>
+    <div class="box">
+        <h2>onFocus, onBlur and onChange Events</h2>
+
+        <label for="fname">First Name:</label>
+        <input type="text" id="fname"
+               onfocus="showMessage('First Name  got focus')"
+               onblur="showMessage('First Name  lost focus')"
+               onchange="showMessage('First Name  changed to: ' + this.value)">
+        <br>
+
+        <label for="lname">Last Name:</label>
+        <input type="text" id="lname"
+               onfocus="showMessage('Last Name got focus')"
+               onblur="showMessage('Last Name lost focus')"
+               onchange="showMessage('Last Name changed to: ' + this.value)">
+        <br>
+
+        <label for="dept">Department:</label>
+        <select id="dept" onchange="showMessage('Dropdown changed to: ' + this.value)">
+            <option value="">Select Department</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Science">Information Science</option>
+            <option value="Software Engineering">Software Engineering</option>
+        </select>
+
+        <div id="output">Event messages</div>
+    </div>
+
+    <script>
+        function showMessage(message) {
+            document.getElementById("output").textContent = message;
+        }
+    </script>
+</body>
+</html>

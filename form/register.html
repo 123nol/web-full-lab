@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>registration</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+        }
+
+        h1 {
+            margin: 15px 0 20px 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .page {
+            width: 100%;
+            padding: 0 10px 20px 0;
+            box-sizing: border-box;
+        }
+
+        fieldset {
+            margin-bottom: 20px;
+            padding: 12px 15px 15px 15px;
+        }
+
+        legend {
+            font-size: 16px;
+        }
+
+        .row {
+            margin-bottom: 8px;
+        }
+
+        label {
+            display: inline-block;
+            min-width: 115px;
+            font-size: 16px;
+        }
+
+        input, textarea {
+            font-size: 15px;
+            padding: 2px 4px;
+        }
+
+    
+
+        textarea {
+            width: 220px;
+            height: 28px;
+            vertical-align: middle;
+        }
+
+        .inline-space {
+            margin-right: 30px;
+        }
+
+        .courses label,
+        .gender label {
+            min-width: auto;
+            margin-right: 12px;
+        }
+
+        .buttons {
+            margin-top: 10px;
+        }
+
+        .buttons input,
+        .extra-link button {
+            margin-right: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .extra-link {
+            margin-top: 15px;
+        }
+
+        .output-box {
+            width: 700px;
+            height: 180px;
+        }
+
+        .error-box {
+            color: darkred;
+            margin: 10px 0;
+            font-weight: bold;
+         
+            width: 70%;
+            white-space: pre-line;
+        }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <h1>Student Registration Form</h1>
+
+      <form id="registrationForm">
+        <fieldset>
+          <legend>Personal Information</legend>
+
+          <div class="row">
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname">
+
+            <label for="dob" class="inline-space">Date of Birth:</label>
+            <input type="date" id="dob" name="dob">
+          </div>
+
+          <div class="row">
+            <label for="email">Email:</label>
+            <input type="text" id="email" name="email">
+
+            <label for="phone" class="inline-space">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" placeholder="+251912345678">
+          </div>
+
+          <div class="row">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+
+            <label for="age" class="inline-space">Age:</label>
+            <input type="number" id="age" name="age" style="width:60px;" readonly>
+          </div>
+
+          <div class="row gender">
+            <label>Gender:</label>
+            <input type="radio" id="male" name="gender" value="Male">
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Courses</legend>
+
+          <div class="row">
+            <label style="display:block; margin-bottom:8px;">Courses Interested:</label>
+          </div>
+
+          <div class="row courses">
+            <input type="checkbox" id="cs" name="course" value="Computer Science">
+            <label for="cs">Computer Science</label>
+
+            <input type="checkbox" id="is" name="course" value="Information Science">
+            <label for="is">Information Science</label>
+
+            <input type="checkbox" id="se" name="course" value="Software Engineering">
+            <label for="se">Software Engineering</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Other Information</legend>
+
+          <div class="row">
+            <label for="color">Favorite Color:</label>
+            <input type="color" id="color" name="color">
+
+            <label for="marks" class="inline-space">Expected Marks:</label>
+            <input type="range" id="marks" name="marks" min="0" max="100" value="50">
+          </div>
+
+          <div class="row">
+            <label for="portfolio">Portfolio URL:</label>
+            <input type="text" id="portfolio" name="portfolio" placeholder="https://example.com">
+
+            <label for="photo" class="inline-space">Upload Photo:</label>
+            <input type="file" id="photo" name="photo">
+          </div>
+
+          <div class="row">
+            <label for="search">Search Something:</label>
+            <input type="search" id="search" name="search">
+
+            <label for="address" class="inline-space">Address:</label>
+            <textarea id="address" name="address"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="buttons">
+          <input type="submit" value="Register">
+          <input type="reset" value="Reset">
+        </div>
+
+        <div id="errors" class="error-box"></div>
+
+        <div style="margin-top:15px;">
+          <label for="output">Entered Data:</label><br>
+          <textarea id="output" class="output-box" readonly></textarea>
+        </div>
+
+        <div class="extra-link">
+          <p>Audio:</p>
+          <audio controls>
+            <source src="../images/audio_file.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </form>
+
+      <script>
+        const form = document.getElementById("registrationForm");
+        const output = document.getElementById("output");
+        const errorsBox = document.getElementById("errors");
+        const dobInput = document.getElementById("dob");
+        const ageInput = document.getElementById("age");
+
+        function calculateAge(dobValue) {
+          if (!dobValue) return "";
+
+          const today = new Date();
+          const dob = new Date(dobValue);
+
+          let age = today.getFullYear() - dob.getFullYear();
+          const monthDiff = today.getMonth() - dob.getMonth();
+
+          if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+            age--;
+          }
+
+          return age >= 0 ? age : "";
+        }
+
+        dobInput.addEventListener("change", function () {
+          ageInput.value = calculateAge(dobInput.value);
+        });
+
+        form.addEventListener("submit", function(event) {
+          event.preventDefault();
+
+          errorsBox.textContent = "";
+          output.value = "";
+
+          const fullName = document.getElementById("fullname").value.trim();
+          const dob = document.getElementById("dob").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const phone = document.getElementById("phone").value.trim();
+          const password = document.getElementById("password").value;
+          const age = document.getElementById("age").value;
+          const color = document.getElementById("color").value;
+          const marks = document.getElementById("marks").value;
+          const portfolio = document.getElementById("portfolio").value.trim();
+          const search = document.getElementById("search").value.trim();
+          const address = document.getElementById("address").value.trim();
+
+          const phoneRegex = /^\+251\d{8}$/;
+          const emailRegex = /^(?!.*\s)(?!.*@.*@)[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+          const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{12,}$/;
+          const urlRegex = /^(https?:\/\/)?(www\.)?[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+([\/\w .\-?%&=]*)?$/;
+
+          let errors = [];
+
+          if (fullName === "") {
+            errors.push("Full name is required.");
+          }
+
+          if (dob === "") {
+            errors.push("Date of birth is required.");
+          }
+
+          if (email === "") {
+            errors.push("Email is required.");
+          } else if (!emailRegex.test(email)) {
+            errors.push("Email is not valid.");
+          }
+
+          if (phone === "") {
+            errors.push("Phone number is required.");
+          } else if (!phoneRegex.test(phone)) {
+            errors.push("Phone number must start with +251 followed by 8 digits.");
+          }
+
+          if (password === "") {
+            errors.push("Password is required.");
+          } else if (!passwordRegex.test(password)) {
+            errors.push("Password must contain at least one uppercase letter, one lowercase letter, one digit, one special character, and be at least 12 characters long.");
+          }
+
+          if (portfolio !== "" && !urlRegex.test(portfolio)) {
+            errors.push("Portfolio URL is not valid.");
+          }
+
+          let gender = "";
+          const genOptions = document.getElementsByName("gender");
+          for (let i = 0; i < genOptions.length; i++) {
+            if (genOptions[i].checked) {
+              gender = genOptions[i].value;
+            }
+          }
+
+          if (gender === "") {
+            errors.push("Gender is required.");
+          }
+
+          let courses = [];
+          const courseOptions = document.querySelectorAll('input[name="course"]:checked');
+          courseOptions.forEach(function(course) {
+            courses.push(course.value);
+          });
+
+          if (courses.length < 2) {
+            errors.push("Please select more than one course.");
+          }
+
+          if (address === "") {
+            errors.push("Address is required.");
+          }
+
+          if (dob !== "") {
+            const calculatedAge = calculateAge(dob);
+            ageInput.value = calculatedAge;
+          }
+
+          if (errors.length > 0) {
+            errorsBox.textContent = errors.join("\n");
+            return;
+          }
+
+          const photoInput = document.getElementById("photo");
+          let photoName = "";
+          if (photoInput.files.length > 0) {
+            photoName = photoInput.files[0].name;
+          }
+
+          output.value =
+            "Full Name: " + fullName + "\n" +
+            "Date of Birth: " + dob + "\n" +
+            "Email: " + email + "\n" +
+            "Phone: " + phone + "\n" +
+            "Password: " + password + "\n" +
+            "Age: " + ageInput.value + "\n" +
+            "Gender: " + gender + "\n" +
+            "Courses: " + courses.join(", ") + "\n" +
+            "Favorite Color: " + color + "\n" +
+            "Expected Marks: " + marks + "\n" +
+            "Portfolio: " + portfolio + "\n" +
+            "Uploaded Photo: " + photoName + "\n" +
+            "Search: " + search + "\n" +
+            "Address: " + address;
+        });
+
+        form.addEventListener("reset", function() {
+          setTimeout(function() {
+            output.value = "";
+            errorsBox.textContent = "";
+            ageInput.value = "";
+          }, 0);
+        });
+      </script>
+    </div>
+  </body>
+</html>

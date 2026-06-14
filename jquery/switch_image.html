@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch Image</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        img {
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <h2>Click the Image to Switch</h2>
+
+    <img id="myImage" src="image1.jpg" alt="Image">
+
+    <script>
+        $(document).ready(function () {
+            let switched = false;
+
+            $("#myImage").click(function () {
+                if (!switched) {
+                    $(this).attr("src", "image2.jpg");
+                    switched = true;
+                } else {
+                    $(this).attr("src", "image1.jpg");
+                    switched = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jquery</title>
+  </head>
+  <body>
+    <p id="to_edit" onclick="singleClick()" ondblclick="doubleClick()" >Top paragraph</p>
+
+    <a id="my-link" href="https://www.google.com">Go to Google</a>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+     $(document).ready(function() {
+          
+            
+            let myParagraphString = '<p>This text was appended via jQuery!</p>';
+            $('body').append(myParagraphString);
+            $('#my-link').attr('href','https://www.wikipedia.org').text('changed to go to wiki');
+
+            $('#to_edit').css('text-decoration',' underline')
+            
+           
+
+            
+        });
+    </script>
+    <script>
+       function singleClick(){
+              const para = document.getElementById("to_edit")
+              para.textContent="single clicked"
+
+            }
+            function doubleClick(){
+              const para = document.getElementById("to_edit")
+              para.textContent="double clicked"
+            }
+
+    </script>
+
+  </body>
+</html>

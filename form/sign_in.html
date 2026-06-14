@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>sign in</title>
+    <meta charset="UTF-8"/>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: white;
+        }
+
+        .top-nav {
+            text-align: right;
+            padding: 10px 0;
+            border-bottom: 1px solid gray;
+            font-size: 14px;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: blue;
+            margin: 0 6px;
+        }
+
+        .container {
+            margin: 50px 0 0 45px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 90px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 16px;
+            margin-top: 8px;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 300px;
+            height: 28px;
+            font-size: 16px;
+            padding-left: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 12px;
+            width: 60px;
+            height: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+
+  </head>
+  <body>
+        <div class="top-nav">
+        <a href="#">Podcasts</a> |
+        <a href="#">Articles</a> |
+        <a href="#">Ideas</a> |
+        <a href="#">About Us</a> |
+        <a href="#">Contact Us</a> |
+        <a href="#">Signin</a> |
+        <a href="#">Register</a>
+    </div>
+
+    <div class="container">
+      <h1 >
+        Sign in
+      </h1>
+      <h2>
+        Sign in and get full access to our resources
+      </h2>
+      <form>
+        <label for="username">Username: </label>
+        <input type="text" id="username" name="username" placeholder="Email">
+        <label for="password">password</label>
+        <input type="password" id="password" name="password" placeholder="password">
+        <br>
+        <button type="submit"> <a href="register.html"> submit </a> </button>
+      </form>
+    </div>
+  </body>
+</html>

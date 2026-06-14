@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- possible implementaion of refresh  -->
+    <!-- <meta http-equiv="refresh" content="5"> -->
+     <!-- possible implementaion of redirection -->
+
+    <!-- <meta http-equiv="refresh" content="5; url=https://example.com/"> -->
+    <title>Mouse Events Refresh and Redirect</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Mouse Events, Refresh and Redirection</h2>
+
+        <div class="hover-box"
+             onmouseover="mouseOverBox()"
+             onmouseout="mouseOutBox()"
+             id="hoverArea">
+            Before mouse effect, Move mouse over this box
+        </div>
+
+        <button onclick="refreshPage()">Refresh Page</button>
+        <button onclick="redirectPage()">Go to youtube</button>
+
+        <div id="status">Status message will appear here.</div>
+    </div>
+
+    <script>
+        function mouseOverBox() {
+            const box = document.getElementById("hoverArea");
+            const status = document.getElementById("status");
+
+            box.style.backgroundColor = "orange";
+            box.textContent = "Mouse is over the box";
+            status.textContent = "onmouseover event triggered";
+        }
+
+        function mouseOutBox() {
+            const box = document.getElementById("hoverArea");
+            const status = document.getElementById("status");
+
+            box.style.backgroundColor = "lightblue";
+            box.textContent = "Move to this box";
+            status.textContent = "onmouseout event triggered";
+        }
+
+        function refreshPage() {
+            location.reload();
+        }
+
+        function redirectPage() {
+            window.location.href = "https://www.youtube.com";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  
+    <title>Flatten Multi-Dimensional Array</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            width: 700px;
+            max-width: 100%;
+            border: 1px solid #e7e3e3;
+            padding: 20px;
+        }
+
+
+        .output {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #f0eded;
+            background-color: #f5f5f5;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Convert Multi-Dimensional Array to Single Array</h2>
+        <p>Enter a multi-dimensional array.</p>
+        <p>Example: [[1,2],[3,4],[5,6]]</p>
+
+        <label for="arrayInput">Enter Array:</label>
+        <textarea id="arrayInput">[[1,2],[3,4],[5,6]]</textarea>
+
+        <button onclick="flattenArray()">Flatten Array</button>
+
+        <div class="output" id="result">Result will appear here.</div>
+    </div>
+
+    <script>
+        function flattenArray() {
+            const input = document.getElementById("arrayInput").value;
+            const result = document.getElementById("result");
+
+            try {
+                const arr = JSON.parse(input);
+
+                if (!Array.isArray(arr)) {
+                    result.textContent = "Please enter a valid array.";
+                    return;
+                }
+
+                const flattened = arr.flat(Infinity);
+
+                result.textContent =
+                    "Original Array:\n" + JSON.stringify(arr) + "\n\n" +
+                    "Single Array:\n" + JSON.stringify(flattened);
+            } catch (error) {
+                result.textContent = "Invalid input. Enter a valid multi-dimensional array like [[1,2],[3,4]].";
+            }
+        }
+    </script>
+
+</body>
+</html>
